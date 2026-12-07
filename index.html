@@ -7,97 +7,100 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   body { 
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-#header {
-  background-color: #f1f1f1;
-  padding: 50px 10px;
-  color: black;
-  text-align: center;
-  font-size: 90px; 
-  font-weight: bold;
-  position: fixed;
-  top: 0;
-  width: 100%;
-  transition: 0.2s;
-}
-  
-html {
-  scroll-behavior: smooth;
-}
-
-#section1 {
-  height: 600px;
-  background-color: blue;
-}
-
-#section2 {
-  height: 600px;
-  background-color: red;
-}
-
-#section3 {
-  height: 600px;
-  background-color: purple;
-}
-  
-.parallax1 {
-  /* The image used */
-  background-image: url("https://images.unsplash.com/photo-1689755223705-1e4289d5c032?q=80&w=737&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
-  /* Set a specific height */
-  min-height: 500px; 
-
-  /* Create the parallax scrolling effect */
-  background-attachment: fixed;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-}
-.parallax2 {
-  /* The image used */
-  background-image: url("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fleoworldnews.com%2Fwp-content%2Fuploads%2F2020%2F12%2Fscreenshot_20201202-210213_google4223654689912571846-875x1024.jpg&f=1&nofb=1");
-
-  /* Set a specific height */
-  min-height: 500px; 
-
-  /* Create the parallax scrolling effect */
-  background-attachment: fixed;
-  background-position: top;
-  background-repeat: no-repeat;
-  background-size: cover;
-}
-@media only screen and (max-device-width: 1366px) {
-.parallax {
-  background-attachment: scroll;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
   }
-}
+
+  #header {
+    background-color: #f1f1f1;
+    padding: 40px 10px;
+    color: black;
+    text-align: center;
+    font-size: 90px; 
+    font-weight: bold;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    transition: 0.2s;
+    z-index: 1000; /* Keeps header above everything */
+  }
+    
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Prevents white gaps between parallax windows and colored sections */
+  .main {
+    height: 600px;
+    padding: 40px;
+    box-sizing: border-box;
+    color: white;
+  }
+
+  .main h2 {
+    margin-top: 0;
+  }
+
+  .main a {
+    color: yellow;
+  }
+
+  #section1 {
+    background-color: blue;
+  }
+
+  #section2 {
+    background-color: red;
+  }
+
+  #section3 {
+    background-color: purple;
+  }
+
+  /* Shared parallax rules for all three windows */
+  .parallax {
+    min-height: 500px;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .parallax1 {
+    margin-top: 180px; /* Prevents fixed header from covering the first image */
+    background-image: url("https://unsplash.com");
+  }
+
+  .parallax2 {
+    /* Replace with a direct image URL or local file in your repo (e.g., "buildings.jpg") */
+    background-image: url("https://unsplash.com");
+  }
+
+  .parallax3 {
+    background-image: url("https://unsplash.com");
+  }
+
+  @media only screen and (max-width: 1024px) {
+    .parallax {
+      background-attachment: scroll;
+    }
+  }
 </style>
 </head>
 <body>
+
 <div id="header">Welcome</div>
 
-<div class="parallax1"></div>
+<div class="parallax parallax1"></div>
+
 <div class="main" id="section1">
   <h2>Section 1</h2>
   <p>This site is going to be a way to document and track the progress I make on personal projects that I'm working on.</p>
-  <a href="#section2">Click Me to Smooth Scroll to Section 1 Above</a>
+  <a href="#section2">Click Me to Smooth Scroll to Section 2 Below</a>
   <p>Note: Test1.</p>
 </div>
-<script>
-// When the user scrolls down 50px from the top of the document, resize the header's font size
-window.onscroll = function() {scrollFunction()};
 
-function scrollFunction() {
-  if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
-    document.getElementById("header").style.fontSize = "30px";
-  } else {
-    document.getElementById("header").style.fontSize = "90px";
-  }
-}
-</script>
-<div class="parallax2"></div>
+<div class="parallax parallax2"></div>
 
 <div class="main" id="section2">
   <h2>Section 2</h2>
@@ -105,12 +108,30 @@ function scrollFunction() {
   <a href="#section3">Click Me to Smooth Scroll to Section 3 Below</a>
   <p>Note: Test2.</p>
 </div>
-<div class="parallax3"></div>
+
+<div class="parallax parallax3"></div>
+
 <div class="main" id="section3">
   <h2>Section 3</h2>
   <p>Click on the link to see the "smooth" scrolling effect.</p>
   <a href="#section1">Click Me to Smooth Scroll to Section 1 Above</a>
   <p>Note: Test3.</p>
 </div>
+
+<script>
+window.onscroll = function() { scrollFunction(); };
+
+function scrollFunction() {
+  if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
+    document.getElementById("header").style.fontSize = "30px";
+    document.getElementById("header").style.padding = "15px 10px";
+  } else {
+    document.getElementById("header").style.fontSize = "90px";
+    document.getElementById("header").style.padding = "40px 10px";
+  }
+}
+</script>
+
 </body>
 </html>
+
