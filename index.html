@@ -58,34 +58,44 @@
     background-color: purple;
   }
 
-  /* Shared parallax rules for all three windows */
-  .parallax {
-    min-height: 500px;
-    background-attachment: fixed;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-  }
+/* Parallax window container */
+.parallax {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+  clip-path: inset(0); /* Clips the fixed child image strictly inside this 500px box */
+}
 
-  .parallax1 {
-    margin-top: 180px; /* Prevents fixed header from covering the first image */
-    background-image: url("https://images.unsplash.com/photo-1622203837236-2a20b9fd1410?q=80&w=1325&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
-  }
+/* Fixed image layer inside each window */
+.parallax::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  z-index: -1;
+  will-change: transform;
+}
 
-  .parallax2 {
-    /* Replace with a direct image URL or local file in your repo (e.g., "buildings.jpg") */
-    background-image: url("https://images.unsplash.com/photo-1711099562969-2380b9cc9e3c?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
-  }
+.parallax1 {
+  margin-top: 180px;
+}
 
-  .parallax3 {
-    background-image: url("https://images.unsplash.com/photo-1689755223705-1e4289d5c032?q=80&w=737&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
-  }
+.parallax1::before {
+  background-image: url("https://images.unsplash.com/photo-1622203837236-2a20b9fd1410?q=80&w=1325&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+}
 
-  @media only screen and (max-width: 1024px) {
-    .parallax {
-      background-attachment: scroll;
-    }
-  }
+.parallax2::before {
+  background-image: url("https://images.unsplash.com/photo-1711099562969-2380b9cc9e3c?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+}
+
+.parallax3::before {
+  background-image: url("https://images.unsplash.com/photo-1689755223705-1e4289d5c032?q=80&w=737&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
+}
 </style>
 </head>
 <body>
